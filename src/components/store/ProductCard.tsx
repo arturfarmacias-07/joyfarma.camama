@@ -38,7 +38,17 @@ export function PrescriptionBadge() {
   );
 }
 
-export function AddToCartButton({ product, qty = 1, full = false }: { product: Product; qty?: number; full?: boolean }) {
+export function AddToCartButton({
+  product,
+  qty = 1,
+  full = false,
+  large = false,
+}: {
+  product: Product;
+  qty?: number;
+  full?: boolean;
+  large?: boolean;
+}) {
   const { addProduct, qtyOf } = useCart();
   const navigate = useNavigate();
   const inCart = qtyOf(product.id);
@@ -77,7 +87,13 @@ export function AddToCartButton({ product, qty = 1, full = false }: { product: P
       )}
     >
       {inCart ? <Check className="h-4 w-4" aria-hidden /> : <Plus className="h-4 w-4" aria-hidden />}
-      {inCart ? `No carrinho (${inCart}) · Mais 1` : "Adicionar"}
+      {inCart
+        ? large
+          ? `No carrinho (${inCart}) · Adicionar mais`
+          : `No carrinho (${inCart}) · +1`
+        : large
+          ? "Adicionar ao carrinho"
+          : "Adicionar"}
     </button>
   );
 }

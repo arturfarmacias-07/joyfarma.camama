@@ -113,7 +113,7 @@ function ProductPage() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             {addable && <QtyStepper value={qty} onChange={setQty} label={product.name} />}
             <div className="flex-1 [&>*]:h-12">
-              <AddToCartButton product={product} qty={qty} full />
+              <AddToCartButton product={product} qty={qty} full large />
             </div>
           </div>
           {addable && (
