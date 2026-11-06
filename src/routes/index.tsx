@@ -51,7 +51,7 @@ function Hero() {
         <div className="min-w-0 animate-fade-up">
           <p className="eyebrow inline-flex items-center gap-2.5 text-hero-muted">
             <span className="status-dot" aria-hidden />
-            Farmácia aberta 24 horas · {STORE.address.line1}
+            Aberta 24 horas · {STORE.address.line1}
           </p>
           <h1 className="mt-4 text-[1.875rem] font-bold leading-[1.12] md:text-5xl lg:text-[3.4rem]">
             A sua farmácia no Camama, agora também online.
