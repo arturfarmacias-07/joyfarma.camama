@@ -58,7 +58,7 @@ export function QuickRequest({
           onChange={(e) => setValue(e.target.value)}
           maxLength={120}
           placeholder="Ex.: nome e dosagem do produto"
-          className="h-12 min-w-0 flex-1 rounded-lg border border-input bg-background px-3.5 text-[0.9375rem] outline-none placeholder:text-muted-foreground focus:border-primary"
+          className="h-12 w-full min-w-0 rounded-lg sm:flex-1 border border-input bg-background px-3.5 text-[0.9375rem] outline-none placeholder:text-muted-foreground focus:border-primary"
         />
         <button
           type="submit"

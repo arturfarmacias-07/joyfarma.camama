@@ -258,6 +258,29 @@ function CartPage() {
           <OrderConfirmationNote />
         </aside>
       </div>
+
+      {/* Mobile: the send action stays one tap away, above the bottom navigation. */}
+      {!sent && (
+        <div
+          className="fixed inset-x-0 z-30 border-t bg-background/95 px-4 py-2.5 backdrop-blur md:hidden"
+          style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}
+        >
+          <a
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => {
+              saveLastOrder();
+              setSent(true);
+            }}
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-action text-[0.9375rem] font-semibold text-action-foreground hover:bg-action-hover"
+          >
+            <MessageCircle className="h-5 w-5" aria-hidden />
+            Enviar pedido ({count}) pelo WhatsApp
+          </a>
+        </div>
+      )}
+      <div className="h-20 md:hidden" aria-hidden />
     </>
   );
 }

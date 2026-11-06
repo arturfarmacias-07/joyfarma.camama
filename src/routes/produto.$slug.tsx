@@ -55,7 +55,7 @@ function ProductPage() {
       />
 
       <div className="mt-5 grid gap-6 md:grid-cols-2 md:gap-10 lg:gap-14">
-        <ProductImage product={product} className="aspect-square rounded-2xl border" />
+        <ProductImage product={product} className="aspect-[5/4] rounded-2xl border md:aspect-square" />
 
         <div className="flex flex-col">
           {product.brand && <p className="eyebrow text-primary">{product.brand}</p>}
