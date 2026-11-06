@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CarrinhoRouteImport } from './routes/carrinho'
+import { Route as CategoriasRouteImport } from './routes/categorias'
+import { Route as ComoEncomendarRouteImport } from './routes/como-encomendar'
+import { Route as ContactosRouteImport } from './routes/contactos'
+import { Route as ImportarCatalogoRouteImport } from './routes/importar-catalogo'
+import { Route as PerguntasFrequentesRouteImport } from './routes/perguntas-frequentes'
+import { Route as PesquisaRouteImport } from './routes/pesquisa'
+import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
+import { Route as LegalSlugRouteImport } from './routes/legal.$slug'
+import { Route as ProdutoSlugRouteImport } from './routes/produto.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CarrinhoRoute = CarrinhoRouteImport.update({
+  id: '/carrinho',
+  path: '/carrinho',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriasRoute = CategoriasRouteImport.update({
+  id: '/categorias',
+  path: '/categorias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComoEncomendarRoute = ComoEncomendarRouteImport.update({
+  id: '/como-encomendar',
+  path: '/como-encomendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactosRoute = ContactosRouteImport.update({
+  id: '/contactos',
+  path: '/contactos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImportarCatalogoRoute = ImportarCatalogoRouteImport.update({
+  id: '/importar-catalogo',
+  path: '/importar-catalogo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerguntasFrequentesRoute = PerguntasFrequentesRouteImport.update({
+  id: '/perguntas-frequentes',
+  path: '/perguntas-frequentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesquisaRoute = PesquisaRouteImport.update({
+  id: '/pesquisa',
+  path: '/pesquisa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
+  id: '/categoria/$slug',
+  path: '/categoria/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalSlugRoute = LegalSlugRouteImport.update({
+  id: '/legal/$slug',
+  path: '/legal/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
+  id: '/produto/$slug',
+  path: '/produto/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/categorias': typeof CategoriasRoute
+  '/como-encomendar': typeof ComoEncomendarRoute
+  '/contactos': typeof ContactosRoute
+  '/importar-catalogo': typeof ImportarCatalogoRoute
+  '/perguntas-frequentes': typeof PerguntasFrequentesRoute
+  '/pesquisa': typeof PesquisaRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
+  '/legal/$slug': typeof LegalSlugRoute
+  '/produto/$slug': typeof ProdutoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/categorias': typeof CategoriasRoute
+  '/como-encomendar': typeof ComoEncomendarRoute
+  '/contactos': typeof ContactosRoute
+  '/importar-catalogo': typeof ImportarCatalogoRoute
+  '/perguntas-frequentes': typeof PerguntasFrequentesRoute
+  '/pesquisa': typeof PesquisaRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
+  '/legal/$slug': typeof LegalSlugRoute
+  '/produto/$slug': typeof ProdutoSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/categorias': typeof CategoriasRoute
+  '/como-encomendar': typeof ComoEncomendarRoute
+  '/contactos': typeof ContactosRoute
+  '/importar-catalogo': typeof ImportarCatalogoRoute
+  '/perguntas-frequentes': typeof PerguntasFrequentesRoute
+  '/pesquisa': typeof PesquisaRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
+  '/legal/$slug': typeof LegalSlugRoute
+  '/produto/$slug': typeof ProdutoSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/carrinho'
+    | '/categorias'
+    | '/como-encomendar'
+    | '/contactos'
+    | '/importar-catalogo'
+    | '/perguntas-frequentes'
+    | '/pesquisa'
+    | '/categoria/$slug'
+    | '/legal/$slug'
+    | '/produto/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/carrinho'
+    | '/categorias'
+    | '/como-encomendar'
+    | '/contactos'
+    | '/importar-catalogo'
+    | '/perguntas-frequentes'
+    | '/pesquisa'
+    | '/categoria/$slug'
+    | '/legal/$slug'
+    | '/produto/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/carrinho'
+    | '/categorias'
+    | '/como-encomendar'
+    | '/contactos'
+    | '/importar-catalogo'
+    | '/perguntas-frequentes'
+    | '/pesquisa'
+    | '/categoria/$slug'
+    | '/legal/$slug'
+    | '/produto/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CarrinhoRoute: typeof CarrinhoRoute
+  CategoriasRoute: typeof CategoriasRoute
+  ComoEncomendarRoute: typeof ComoEncomendarRoute
+  ContactosRoute: typeof ContactosRoute
+  ImportarCatalogoRoute: typeof ImportarCatalogoRoute
+  PerguntasFrequentesRoute: typeof PerguntasFrequentesRoute
+  PesquisaRoute: typeof PesquisaRoute
+  CategoriaSlugRoute: typeof CategoriaSlugRoute
+  LegalSlugRoute: typeof LegalSlugRoute
+  ProdutoSlugRoute: typeof ProdutoSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/carrinho': {
+      id: '/carrinho'
+      path: '/carrinho'
+      fullPath: '/carrinho'
+      preLoaderRoute: typeof CarrinhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categorias': {
+      id: '/categorias'
+      path: '/categorias'
+      fullPath: '/categorias'
+      preLoaderRoute: typeof CategoriasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/como-encomendar': {
+      id: '/como-encomendar'
+      path: '/como-encomendar'
+      fullPath: '/como-encomendar'
+      preLoaderRoute: typeof ComoEncomendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contactos': {
+      id: '/contactos'
+      path: '/contactos'
+      fullPath: '/contactos'
+      preLoaderRoute: typeof ContactosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/importar-catalogo': {
+      id: '/importar-catalogo'
+      path: '/importar-catalogo'
+      fullPath: '/importar-catalogo'
+      preLoaderRoute: typeof ImportarCatalogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perguntas-frequentes': {
+      id: '/perguntas-frequentes'
+      path: '/perguntas-frequentes'
+      fullPath: '/perguntas-frequentes'
+      preLoaderRoute: typeof PerguntasFrequentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pesquisa': {
+      id: '/pesquisa'
+      path: '/pesquisa'
+      fullPath: '/pesquisa'
+      preLoaderRoute: typeof PesquisaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categoria/$slug': {
+      id: '/categoria/$slug'
+      path: '/categoria/$slug'
+      fullPath: '/categoria/$slug'
+      preLoaderRoute: typeof CategoriaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/$slug': {
+      id: '/legal/$slug'
+      path: '/legal/$slug'
+      fullPath: '/legal/$slug'
+      preLoaderRoute: typeof LegalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produto/$slug': {
+      id: '/produto/$slug'
+      path: '/produto/$slug'
+      fullPath: '/produto/$slug'
+      preLoaderRoute: typeof ProdutoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CarrinhoRoute: CarrinhoRoute,
+  CategoriasRoute: CategoriasRoute,
+  ComoEncomendarRoute: ComoEncomendarRoute,
+  ContactosRoute: ContactosRoute,
+  ImportarCatalogoRoute: ImportarCatalogoRoute,
+  PerguntasFrequentesRoute: PerguntasFrequentesRoute,
+  PesquisaRoute: PesquisaRoute,
+  CategoriaSlugRoute: CategoriaSlugRoute,
+  LegalSlugRoute: LegalSlugRoute,
+  ProdutoSlugRoute: ProdutoSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
