@@ -48,7 +48,7 @@ export function SiteHeader() {
       <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
         <div className="container-page flex h-16 items-center gap-3 md:h-[4.5rem] md:gap-6">
           <Logo />
-          <div className={cn("hidden flex-1 md:block", hideHeaderSearch && "md:invisible")}>
+          <div className="hidden flex-1 md:block">
             <SearchBox initialQuery={pathname === "/pesquisa" ? (search.q ?? "") : ""} />
           </div>
           <div className="ml-auto flex items-center gap-1 md:ml-0 md:gap-2">
