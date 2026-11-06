@@ -2,10 +2,29 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 
-export interface Crumb {
-  label: string;
-  to?: string;
-  params?: Record<string, string>;
+export type Crumb =
+  | { label: string; kind: "categories" }
+  | { label: string; kind: "category"; slug: string }
+  | { label: string; kind?: "current" };
+
+function CrumbLink({ c }: { c: Crumb }) {
+  if (c.kind === "categories")
+    return (
+      <Link to="/categorias" className="hover:text-primary">
+        {c.label}
+      </Link>
+    );
+  if (c.kind === "category")
+    return (
+      <Link to="/categoria/$slug" params={{ slug: c.slug }} className="hover:text-primary">
+        {c.label}
+      </Link>
+    );
+  return (
+    <span aria-current="page" className="line-clamp-1 text-foreground">
+      {c.label}
+    </span>
+  );
 }
 
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
@@ -20,16 +39,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
         {items.map((c) => (
           <li key={c.label} className="flex items-center gap-1">
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-            {c.to ? (
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              <Link to={c.to as any} params={c.params as any} className="hover:text-primary">
-                {c.label}
-              </Link>
-            ) : (
-              <span aria-current="page" className="text-foreground">
-                {c.label}
-              </span>
-            )}
+            <CrumbLink c={c} />
           </li>
         ))}
       </ol>
@@ -58,15 +68,7 @@ export function PageIntro({
   );
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  action,
-}: {
-  eyebrow?: string;
-  title: string;
-  action?: ReactNode;
-}) {
+export function SectionHeading({ eyebrow, title, action }: { eyebrow?: string; title: string; action?: ReactNode }) {
   return (
     <div className="mb-5 flex items-end justify-between gap-4 md:mb-7">
       <div>
