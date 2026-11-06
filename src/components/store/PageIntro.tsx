@@ -55,7 +55,7 @@ export function PageIntro({
 }: {
   crumbs: Crumb[];
   title: string;
-  description?: string;
+  description?: string | undefined;
   children?: ReactNode;
 }) {
   return (

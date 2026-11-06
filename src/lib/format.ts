@@ -5,7 +5,7 @@ import type { Product } from "./catalog-types";
 export function formatKz(value: number): string {
   const rounded = Math.round(value * 100) / 100;
   const [int, dec] = rounded.toFixed(2).split(".");
-  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const grouped = (int ?? "0").replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   return dec === "00" ? `${grouped} Kz` : `${grouped},${dec} Kz`;
 }
 

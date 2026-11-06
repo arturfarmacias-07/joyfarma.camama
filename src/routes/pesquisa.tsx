@@ -14,7 +14,7 @@ import { CategoryIcon } from "@/components/store/CategoryIcon";
 
 export const Route = createFileRoute("/pesquisa")({
   validateSearch: (s: Record<string, unknown>): { q: string } => ({
-    q: typeof s.q === "string" ? s.q.slice(0, 120) : "",
+    q: typeof s["q"] === "string" ? s["q"].slice(0, 120) : "",
   }),
   head: () => ({
     meta: [

@@ -11,10 +11,10 @@ export interface ResolvedLine {
   key: string;
   kind: CartLine["kind"];
   name: string;
-  brand?: string;
+  brand?: string | undefined;
   qty: number;
   unitPrice: number | null;
-  product?: Product;
+  product?: Product | undefined;
 }
 
 export const MAX_QTY = 99;
@@ -62,8 +62,8 @@ export function totalUnits(lines: { qty: number }[]) {
 }
 
 export interface OrderContact {
-  name?: string;
-  notes?: string;
+  name?: string | undefined;
+  notes?: string | undefined;
 }
 
 /** Structured WhatsApp message. Prices appear only when configured and confirmed. */

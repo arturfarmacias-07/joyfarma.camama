@@ -9,24 +9,24 @@ export type Availability = "disponivel" | "indisponivel" | "por-confirmar";
 export interface Product {
   /** Stable unique id (SKU when provided, otherwise a slug). */
   id: string;
-  sku?: string;
+  sku?: string | undefined;
   slug: string;
   name: string;
-  brand?: string;
+  brand?: string | undefined;
   category: CategorySlug;
-  subcategory?: string;
-  image?: string;
+  subcategory?: string | undefined;
+  image?: string | undefined;
   /** Description approved by the pharmacy. */
-  description?: string;
+  description?: string | undefined;
   /** Price in Kwanza (AOA). Null/undefined until confirmed. */
-  priceAoa?: number | null;
+  priceAoa?: number | null | undefined;
   /** Only set when there is a real, updated stock source. */
-  availability?: Availability | null;
-  keywords?: string[];
+  availability?: Availability | null | undefined;
+  keywords?: string[] | undefined;
   /** Prescription-only medicine (behaviour set by STORE.prescriptionMode). */
-  prescription?: boolean;
+  prescription?: boolean | undefined;
   /** Sale restriction or notice validated by the pharmacy. */
-  saleNotice?: string;
+  saleNotice?: string | undefined;
   published: boolean;
-  featured?: boolean;
+  featured?: boolean | undefined;
 }

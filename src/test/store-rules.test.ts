@@ -77,7 +77,7 @@ describe("Prescription medicines", () => {
 describe("Smart search", () => {
   it("finds products from 2–3 letters", () => {
     expect(searchProducts(catalog, "ef").map((h) => h.product.id)).toContain("a");
-    expect(searchProducts(catalog, "tol")[0].product.id).toBe("b");
+    expect(searchProducts(catalog, "tol")[0]?.product.id).toBe("b");
   });
   it("tolerates common typos", () => {
     expect(searchProducts(catalog, "efaclar")[0]?.product.id).toBe("a");
@@ -106,9 +106,9 @@ describe("Catalogue import", () => {
   });
   it("preserves the SKU as the product id and leaves an empty price unset", () => {
     const r = validateImport(header + "JF-100;Produto;Marca;mamã e bebé;;sim\n");
-    expect(r.products[0].id).toBe("jf-100");
-    expect(r.products[0].category).toBe("mama-e-bebe");
-    expect(r.products[0].priceAoa).toBeNull();
+    expect(r.products[0]?.id).toBe("jf-100");
+    expect(r.products[0]?.category).toBe("mama-e-bebe");
+    expect(r.products[0]?.priceAoa).toBeNull();
   });
   it("reads Angolan price formats", () => {
     expect(parsePrice("12.500")).toBe(12500);

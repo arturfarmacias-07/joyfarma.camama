@@ -138,7 +138,7 @@ export function validateImport(text: string): ImportResult {
   if (rows.length === 0) {
     return { products: [], issues: [{ row: 0, level: "erro", message: "O ficheiro está vazio." }], totalRows: 0, skipped: 0, missingColumns: [] };
   }
-  const header = rows[0].map((h) => normalize(h).replace(/\s+/g, "_"));
+  const header = (rows[0] ?? []).map((h) => normalize(h).replace(/\s+/g, "_"));
   const col = (name: string) => header.indexOf(name);
   const missingColumns = ["nome", "categoria"].filter((c) => col(c) === -1);
   if (missingColumns.length) {

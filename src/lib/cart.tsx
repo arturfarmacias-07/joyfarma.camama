@@ -39,7 +39,7 @@ function readJson<T>(key: string, fallback: T): T {
 
 function isLine(x: unknown): x is CartLine {
   if (!x || typeof x !== "object") return false;
-  const l = x as Record<string, unknown>;
+  const l = x as { kind?: unknown; label?: unknown; id?: unknown; qty?: unknown };
   return (
     (l.kind === "product" || (l.kind === "request" && typeof l.label === "string")) &&
     typeof l.id === "string" &&
