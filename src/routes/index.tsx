@@ -47,8 +47,8 @@ function Hero() {
         className="absolute inset-0 -z-20 h-full w-full object-cover md:hidden"
       />
       <div className="absolute inset-0 -z-10 hero-overlay" />
-      <div className="container-page grid items-center gap-10 py-8 md:grid-cols-[1.15fr_1fr] md:py-14 lg:py-16">
-        <div className="animate-fade-up">
+      <div className="container-page grid grid-cols-1 items-center gap-10 py-8 md:grid-cols-[1.15fr_1fr] md:py-14 lg:py-16">
+        <div className="min-w-0 animate-fade-up">
           <p className="eyebrow inline-flex items-center gap-2.5 text-hero-muted">
             <span className="status-dot" aria-hidden />
             Farmácia aberta 24 horas · {STORE.address.line1}

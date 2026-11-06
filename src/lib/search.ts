@@ -54,10 +54,12 @@ function tokenScore(q: string, targets: string[]): number {
     if (t.startsWith(q)) best = Math.max(best, 8);
     else if (q.length >= 3 && t.includes(q)) best = Math.max(best, 5);
     else if (typos > 0) {
-      // Compare against the full word and against its prefix of the same length (partial typing).
-      const full = editDistance(q, t, typos);
-      const prefix = t.length > q.length ? editDistance(q, t.slice(0, q.length), typos) : full;
-      if (Math.min(full, prefix) <= typos) best = Math.max(best, 3);
+      // Compare against the full word and against its prefixes around the typed length (partial typing).
+      let dist = editDistance(q, t, typos);
+      for (let len = q.length - 1; len <= q.length + 1 && dist > typos; len++) {
+        if (len > 0 && len < t.length) dist = Math.min(dist, editDistance(q, t.slice(0, len), typos));
+      }
+      if (dist <= typos) best = Math.max(best, 3);
     }
   }
   return best;
