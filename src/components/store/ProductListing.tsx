@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import type { Product } from "@/lib/catalog-types";
-import { CATEGORIES, getCategory } from "@/data/categories";
+import { CATEGORIES } from "@/data/categories";
 import { visiblePrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { ProductGrid } from "./ProductCard";
@@ -123,7 +123,6 @@ export function ProductListing({
         </div>
       </div>
       <ProductGrid products={shown} />
-      {getCategory("") /* keeps tree-shaking predictable */}
     </div>
   );
 }
