@@ -14,6 +14,7 @@ import { Route as CarrinhoRouteImport } from './routes/carrinho'
 import { Route as CategoriasRouteImport } from './routes/categorias'
 import { Route as ComoEncomendarRouteImport } from './routes/como-encomendar'
 import { Route as ContactosRouteImport } from './routes/contactos'
+import { Route as ImportarCatalogoRouteImport } from './routes/importar-catalogo'
 import { Route as PerguntasFrequentesRouteImport } from './routes/perguntas-frequentes'
 import { Route as PesquisaRouteImport } from './routes/pesquisa'
 import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
@@ -43,6 +44,11 @@ const ComoEncomendarRoute = ComoEncomendarRouteImport.update({
 const ContactosRoute = ContactosRouteImport.update({
   id: '/contactos',
   path: '/contactos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImportarCatalogoRoute = ImportarCatalogoRouteImport.update({
+  id: '/importar-catalogo',
+  path: '/importar-catalogo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PerguntasFrequentesRoute = PerguntasFrequentesRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/categorias': typeof CategoriasRoute
   '/como-encomendar': typeof ComoEncomendarRoute
   '/contactos': typeof ContactosRoute
+  '/importar-catalogo': typeof ImportarCatalogoRoute
   '/perguntas-frequentes': typeof PerguntasFrequentesRoute
   '/pesquisa': typeof PesquisaRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/categorias': typeof CategoriasRoute
   '/como-encomendar': typeof ComoEncomendarRoute
   '/contactos': typeof ContactosRoute
+  '/importar-catalogo': typeof ImportarCatalogoRoute
   '/perguntas-frequentes': typeof PerguntasFrequentesRoute
   '/pesquisa': typeof PesquisaRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/categorias': typeof CategoriasRoute
   '/como-encomendar': typeof ComoEncomendarRoute
   '/contactos': typeof ContactosRoute
+  '/importar-catalogo': typeof ImportarCatalogoRoute
   '/perguntas-frequentes': typeof PerguntasFrequentesRoute
   '/pesquisa': typeof PesquisaRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/categorias'
     | '/como-encomendar'
     | '/contactos'
+    | '/importar-catalogo'
     | '/perguntas-frequentes'
     | '/pesquisa'
     | '/categoria/$slug'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/categorias'
     | '/como-encomendar'
     | '/contactos'
+    | '/importar-catalogo'
     | '/perguntas-frequentes'
     | '/pesquisa'
     | '/categoria/$slug'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/categorias'
     | '/como-encomendar'
     | '/contactos'
+    | '/importar-catalogo'
     | '/perguntas-frequentes'
     | '/pesquisa'
     | '/categoria/$slug'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   CategoriasRoute: typeof CategoriasRoute
   ComoEncomendarRoute: typeof ComoEncomendarRoute
   ContactosRoute: typeof ContactosRoute
+  ImportarCatalogoRoute: typeof ImportarCatalogoRoute
   PerguntasFrequentesRoute: typeof PerguntasFrequentesRoute
   PesquisaRoute: typeof PesquisaRoute
   CategoriaSlugRoute: typeof CategoriaSlugRoute
@@ -195,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/contactos'
       fullPath: '/contactos'
       preLoaderRoute: typeof ContactosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/importar-catalogo': {
+      id: '/importar-catalogo'
+      path: '/importar-catalogo'
+      fullPath: '/importar-catalogo'
+      preLoaderRoute: typeof ImportarCatalogoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/perguntas-frequentes': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   CategoriasRoute: CategoriasRoute,
   ComoEncomendarRoute: ComoEncomendarRoute,
   ContactosRoute: ContactosRoute,
+  ImportarCatalogoRoute: ImportarCatalogoRoute,
   PerguntasFrequentesRoute: PerguntasFrequentesRoute,
   PesquisaRoute: PesquisaRoute,
   CategoriaSlugRoute: CategoriaSlugRoute,
