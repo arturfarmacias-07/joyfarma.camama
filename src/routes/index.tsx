@@ -110,7 +110,7 @@ function Index() {
       <Hero />
       <LastOrderCard />
 
-      <section aria-labelledby="categorias" className="container-page mt-10 md:mt-16">
+      <section className="container-page mt-10 md:mt-16">
         <SectionHeading
           eyebrow="Categorias"
           title="O que procura hoje?"
@@ -120,9 +120,6 @@ function Index() {
             </Link>
           }
         />
-        <h2 id="categorias" className="sr-only">
-          Categorias
-        </h2>
         <CategoryTiles />
       </section>
 
