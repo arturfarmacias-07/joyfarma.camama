@@ -76,15 +76,15 @@ export function sanitizeLines(raw: unknown): CartLine[] {
   const seen = new Set<string>();
   for (const x of raw) {
     if (!x || typeof x !== "object") continue;
-    const l = x as Record<string, unknown>;
-    if (typeof l.id !== "string" || !l.id || seen.has(l.id)) continue;
-    if (typeof l.qty !== "number" || !Number.isFinite(l.qty) || l.qty < 1) continue;
-    if (l.kind === "product") {
-      out.push({ kind: "product", id: l.id, qty: clampQty(l.qty), ...(typeof l.name === "string" ? { name: l.name } : {}) });
-    } else if (l.kind === "request" && typeof l.label === "string" && cleanRequestLabel(l.label)) {
-      out.push({ kind: "request", id: l.id, label: cleanRequestLabel(l.label), qty: clampQty(l.qty) });
+    const { id, qty, kind, name, label } = x as { id?: unknown; qty?: unknown; kind?: unknown; name?: unknown; label?: unknown };
+    if (typeof id !== "string" || !id || seen.has(id)) continue;
+    if (typeof qty !== "number" || !Number.isFinite(qty) || qty < 1) continue;
+    if (kind === "product") {
+      out.push({ kind: "product", id, qty: clampQty(qty), ...(typeof name === "string" ? { name } : {}) });
+    } else if (kind === "request" && typeof label === "string" && cleanRequestLabel(label)) {
+      out.push({ kind: "request", id, label: cleanRequestLabel(label), qty: clampQty(qty) });
     } else continue;
-    seen.add(l.id);
+    seen.add(id);
   }
   return out;
 }
