@@ -1,6 +1,7 @@
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useState, type MouseEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, CheckCircle2, ChevronDown, ImageOff, MessageCircle, PenLine, ShoppingBag, Trash2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronDown, Copy, ImageOff, MessageCircle, PenLine, RotateCcw, ShoppingBag, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { useCart } from "@/lib/cart";
 import { buildOrderMessage, orderWhatsappLink, subtotal } from "@/lib/order";
 import { formatKz } from "@/lib/format";
@@ -27,11 +28,13 @@ export const Route = createFileRoute("/carrinho")({
 
 function CartPage() {
   const cart = useCart();
-  const { ready, resolved, count, setQty, remove, clear, saveLastOrder } = cart;
+  const { ready, resolved, count, setQty, remove, clear, saveLastOrder, getCurrentResolved } = cart;
   const [name, setName] = useState("");
   const [notes, setNotes] = useState("");
   const [sent, setSent] = useState(false);
   const [preview, setPreview] = useState(false);
+  const [sentLink, setSentLink] = useState<string | null>(null);
+  const [sentMessage, setSentMessage] = useState("");
   const nameId = useId();
   const notesId = useId();
 
@@ -39,6 +42,34 @@ function CartPage() {
   const contact = { name, notes };
   const link = useMemo(() => orderWhatsappLink(resolved, contact), [resolved, name, notes]); // eslint-disable-line react-hooks/exhaustive-deps
   const message = useMemo(() => buildOrderMessage(resolved, contact), [resolved, name, notes]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /**
+   * Builds the WhatsApp link from this visitor's cart at the moment of the click,
+   * so the message always has exactly the current products and quantities.
+   */
+  const handleSend = (e: MouseEvent<HTMLAnchorElement>) => {
+    const current = getCurrentResolved();
+    if (current.length === 0) {
+      e.preventDefault();
+      toast.error("O carrinho está vazio", { description: "Adicione produtos antes de pedir pelo WhatsApp." });
+      return;
+    }
+    const href = orderWhatsappLink(current, contact);
+    e.currentTarget.href = href;
+    setSentLink(href);
+    setSentMessage(buildOrderMessage(current, contact));
+    saveLastOrder();
+    setSent(true);
+  };
+
+  const copyMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(sentMessage || message);
+      toast.success("Mensagem copiada", { description: "Cole-a numa conversa com a Joyfarma no WhatsApp." });
+    } catch {
+      toast.error("Não foi possível copiar", { description: "Abra «Ver a mensagem» e copie o texto manualmente." });
+    }
+  };
 
   const intro = (
     <PageIntro
@@ -211,14 +242,11 @@ function CartPage() {
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => {
-              saveLastOrder();
-              setSent(true);
-            }}
+            onClick={handleSend}
             className="flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-action text-base font-semibold text-action-foreground shadow-soft transition-colors hover:bg-action-hover"
           >
             <MessageCircle className="h-5 w-5" aria-hidden />
-            Enviar pedido pelo WhatsApp
+            Pedir pelo WhatsApp
           </a>
 
           {sent ? (
@@ -227,6 +255,26 @@ function CartPage() {
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-action" aria-hidden />
                 Abrimos o WhatsApp com a mensagem pronta. Reveja-a e toque em enviar.
               </p>
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={sentLink ?? link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleSend}
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border bg-background text-xs font-semibold text-foreground hover:border-action hover:text-action"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden />
+                  Não abriu? Tentar
+                </a>
+                <button
+                  type="button"
+                  onClick={copyMessage}
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border bg-background text-xs font-semibold text-foreground hover:border-action hover:text-action"
+                >
+                  <Copy className="h-3.5 w-3.5" aria-hidden />
+                  Copiar mensagem
+                </button>
+              </div>
               <p className="text-muted-foreground">Já enviou? Pode esvaziar o carrinho. O pedido fica guardado para repetir.</p>
               <button
                 type="button"
@@ -269,14 +317,11 @@ function CartPage() {
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => {
-              saveLastOrder();
-              setSent(true);
-            }}
+            onClick={handleSend}
             className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-action text-[0.9375rem] font-semibold text-action-foreground hover:bg-action-hover"
           >
             <MessageCircle className="h-5 w-5" aria-hidden />
-            Enviar pedido ({count}) pelo WhatsApp
+            Pedir pelo WhatsApp ({count} {count === 1 ? "item" : "itens"})
           </a>
         </div>
       )}

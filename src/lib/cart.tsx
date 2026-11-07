@@ -1,7 +1,23 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { getProductById } from "@/data/catalog";
-import { clampQty, resolveLines, totalUnits, type CartLine, type ResolvedLine } from "./order";
+import {
+  addProductLine,
+  addRequestLine,
+  clampQty,
+  removeLine,
+  resolveLines,
+  sanitizeLines,
+  setLineQty,
+  totalUnits,
+  type CartLine,
+  type ResolvedLine,
+} from "./order";
 
+/**
+ * Each visitor's cart lives only in their own browser (localStorage). Nothing is
+ * sent to a server or shared between visitors; the WhatsApp message is built
+ * from this browser's cart at the moment of the click.
+ */
 const CART_KEY = "joyfarma.cart.v1";
 const LAST_ORDER_KEY = "joyfarma.lastOrder.v1";
 
@@ -21,6 +37,8 @@ interface CartContextValue {
   remove: (key: string) => void;
   clear: () => void;
   qtyOf: (id: string) => number;
+  /** Always the latest cart, resolved against the catalogue (safe to call inside click handlers). */
+  getCurrentResolved: () => ResolvedLine[];
   lastOrder: LastOrder | null;
   saveLastOrder: () => void;
   repeatLastOrder: () => void;
@@ -28,40 +46,59 @@ interface CartContextValue {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-function readJson<T>(key: string, fallback: T): T {
+function readJson(key: string): unknown {
   try {
     const raw = window.localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
+    return raw ? JSON.parse(raw) : null;
   } catch {
-    return fallback;
+    return null;
   }
 }
 
-function isLine(x: unknown): x is CartLine {
-  if (!x || typeof x !== "object") return false;
-  const l = x as { kind?: unknown; label?: unknown; id?: unknown; qty?: unknown };
-  return (
-    (l.kind === "product" || (l.kind === "request" && typeof l.label === "string")) &&
-    typeof l.id === "string" &&
-    typeof l.qty === "number"
-  );
+function readLastOrder(): LastOrder | null {
+  const lo = readJson(LAST_ORDER_KEY) as { at?: unknown; lines?: unknown } | null;
+  if (!lo || typeof lo.at !== "string") return null;
+  const lines = sanitizeLines(lo.lines);
+  return lines.length ? { at: lo.at, lines } : null;
+}
+
+function newRequestId() {
+  return `req-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [lines, setLines] = useState<CartLine[]>([]);
   const [lastOrder, setLastOrder] = useState<LastOrder | null>(null);
+  const linesRef = useRef<CartLine[]>([]);
+  linesRef.current = lines;
+  /** Set when the change came from another tab, so we don't write it straight back. */
+  const fromOtherTab = useRef(false);
 
   useEffect(() => {
-    const stored = readJson<unknown[]>(CART_KEY, []);
-    setLines(Array.isArray(stored) ? stored.filter(isLine) : []);
-    const lo = readJson<LastOrder | null>(LAST_ORDER_KEY, null);
-    setLastOrder(lo && Array.isArray(lo.lines) ? { at: lo.at, lines: lo.lines.filter(isLine) } : null);
+    setLines(sanitizeLines(readJson(CART_KEY)));
+    setLastOrder(readLastOrder());
     setReady(true);
+
+    // Same visitor, several tabs: keep every tab on the same cart.
+    const onStorage = (e: StorageEvent) => {
+      if (e.storageArea !== window.localStorage) return;
+      if (e.key === CART_KEY || e.key === null) {
+        fromOtherTab.current = true;
+        setLines(sanitizeLines(readJson(CART_KEY)));
+      }
+      if (e.key === LAST_ORDER_KEY || e.key === null) setLastOrder(readLastOrder());
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   useEffect(() => {
     if (!ready) return;
+    if (fromOtherTab.current) {
+      fromOtherTab.current = false;
+      return;
+    }
     try {
       window.localStorage.setItem(CART_KEY, JSON.stringify(lines));
     } catch {
@@ -70,53 +107,41 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [lines, ready]);
 
   const addProduct = useCallback((id: string, qty = 1) => {
-    setLines((prev) => {
-      const found = prev.find((l) => l.kind === "product" && l.id === id);
-      if (found) return prev.map((l) => (l === found ? { ...l, qty: clampQty(l.qty + qty) } : l));
-      return [...prev, { kind: "product", id, qty: clampQty(qty) }];
-    });
+    const name = getProductById(id)?.name;
+    setLines((prev) => addProductLine(prev, id, qty, name));
   }, []);
 
   const addRequest = useCallback((label: string, qty = 1) => {
-    const clean = label.trim().replace(/\s+/g, " ").slice(0, 120);
-    if (!clean) return;
-    setLines((prev) => {
-      const found = prev.find((l) => l.kind === "request" && l.label.toLowerCase() === clean.toLowerCase());
-      if (found) return prev.map((l) => (l === found ? { ...l, qty: clampQty(l.qty + qty) } : l));
-      return [...prev, { kind: "request", id: `req-${Date.now().toString(36)}`, label: clean, qty: clampQty(qty) }];
-    });
+    setLines((prev) => addRequestLine(prev, label, qty, newRequestId));
   }, []);
 
-  const setQty = useCallback((key: string, qty: number) => {
-    setLines((prev) => prev.map((l) => (l.id === key ? { ...l, qty: clampQty(qty) } : l)));
-  }, []);
-
-  const remove = useCallback((key: string) => setLines((prev) => prev.filter((l) => l.id !== key)), []);
+  const setQty = useCallback((key: string, qty: number) => setLines((prev) => setLineQty(prev, key, qty)), []);
+  const remove = useCallback((key: string) => setLines((prev) => removeLine(prev, key)), []);
   const clear = useCallback(() => setLines([]), []);
 
+  const getCurrentResolved = useCallback(() => resolveLines(linesRef.current, getProductById), []);
+
   const saveLastOrder = useCallback(() => {
-    const lo = { at: new Date().toISOString(), lines };
+    const lo = { at: new Date().toISOString(), lines: linesRef.current };
     setLastOrder(lo);
     try {
       window.localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(lo));
     } catch {
       /* ignore */
     }
-  }, [lines]);
+  }, []);
 
   const repeatLastOrder = useCallback(() => {
     if (!lastOrder) return;
     setLines((prev) => {
       let next = [...prev];
       for (const l of lastOrder.lines) {
-        if (l.kind === "product" && !getProductById(l.id)) continue;
-        const match = next.find((n) =>
-          n.kind === "product" && l.kind === "product"
-            ? n.id === l.id
-            : n.kind === "request" && l.kind === "request" && n.label === l.label,
-        );
-        if (match) next = next.map((n) => (n === match ? { ...n, qty: clampQty(n.qty + l.qty) } : n));
-        else next.push({ ...l });
+        if (l.kind === "product") {
+          if (!getProductById(l.id)) continue;
+          next = addProductLine(next, l.id, l.qty, l.name);
+        } else {
+          next = addRequestLine(next, l.label, clampQty(l.qty), newRequestId);
+        }
       }
       return next;
     });
@@ -136,11 +161,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
       remove,
       clear,
       qtyOf: (id) => lines.find((l) => l.id === id)?.qty ?? 0,
+      getCurrentResolved,
       lastOrder,
       saveLastOrder,
       repeatLastOrder,
     }),
-    [ready, lines, resolved, addProduct, addRequest, setQty, remove, clear, lastOrder, saveLastOrder, repeatLastOrder],
+    [ready, lines, resolved, addProduct, addRequest, setQty, remove, clear, getCurrentResolved, lastOrder, saveLastOrder, repeatLastOrder],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
