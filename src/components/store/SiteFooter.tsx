@@ -76,6 +76,11 @@ export function SiteFooter() {
                 O meu carrinho
               </Link>
             </li>
+            <li>
+              <Link to="/a-minha-lista" className="hover:text-primary">
+                A minha lista
+              </Link>
+            </li>
           </ul>
         </div>
 

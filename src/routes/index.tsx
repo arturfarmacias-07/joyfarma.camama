@@ -16,6 +16,8 @@ import { StoreInfo } from "@/components/store/StoreInfo";
 import { SectionHeading } from "@/components/store/PageIntro";
 import { LastOrderCard } from "@/components/store/LastOrderCard";
 import { EmptyState } from "@/components/store/EmptyState";
+import { RecentlyViewed } from "@/components/store/RecentlyViewed";
+import { InstallAppCard } from "@/components/store/InstallAppCard";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -135,9 +137,13 @@ function Index() {
         )}
       </section>
 
+      <RecentlyViewed className="container-page mt-12 md:mt-20" />
+
       <section className="container-page mt-10 md:mt-14">
         <QuickRequest className="bg-secondary" />
       </section>
+
+      <InstallAppCard className="mt-10 md:hidden" />
 
       <section className="container-page mt-12 md:mt-20">
         <SectionHeading
