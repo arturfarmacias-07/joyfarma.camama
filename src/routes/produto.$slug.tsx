@@ -186,7 +186,7 @@ function ProductPage() {
               {addable && qty > 1 ? ` · ${qty} unidades` : ""}
             </p>
           </div>
-          <div className="shrink-0 [&>*]:h-11" {...(ctaVisible ? { inert: true } : {})}>
+          <div className="shrink-0 [&>*]:h-11" inert={ctaVisible}>
             <AddToCartButton product={product} qty={qty} />
           </div>
         </div>
