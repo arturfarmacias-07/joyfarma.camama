@@ -33,6 +33,8 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "Escolha os produtos, envie o pedido pelo WhatsApp e a equipa Joyfarma confirma consigo.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,

@@ -1,4 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePersonal } from "@/lib/personal";
+import { FavoriteButton } from "@/components/store/FavoriteButton";
+import { ShareProductButton } from "@/components/store/ShareProductButton";
+import { RecentlyViewed } from "@/components/store/RecentlyViewed";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { FileText, Info, MessageCircle } from "lucide-react";
 import { getProduct, relatedProducts } from "@/data/catalog";
@@ -30,6 +34,7 @@ export const Route = createFileRoute("/produto/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:type", content: "product" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },
@@ -44,6 +49,25 @@ function ProductPage() {
   const availability = visibleAvailability(product);
   const addable = canAddToCart(product);
   const related = relatedProducts(product);
+  const { markViewed } = usePersonal();
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const [ctaVisible, setCtaVisible] = useState(true);
+
+  useEffect(() => {
+    markViewed(product.id);
+    setQty(1);
+  }, [product.id, markViewed]);
+
+  // Mobile: once the main button scrolls away, keep "Adicionar" one tap away.
+  useEffect(() => {
+    const el = ctaRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setCtaVisible(entry?.isIntersecting ?? true), {
+      rootMargin: "0px 0px -64px 0px",
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [product.id]);
 
   return (
     <div className="container-page pt-5 md:pt-8">
@@ -110,11 +134,15 @@ function ProductPage() {
             </p>
           )}
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <div ref={ctaRef} className="mt-6 flex flex-col gap-3 sm:flex-row">
             {addable && <QtyStepper value={qty} onChange={setQty} label={product.name} />}
             <div className="flex-1 [&>*]:h-12">
               <AddToCartButton product={product} qty={qty} full large />
             </div>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <FavoriteButton product={product} variant="inline" />
+            <ShareProductButton product={product} />
           </div>
           {addable && (
             <a
@@ -138,6 +166,32 @@ function ProductPage() {
           <ProductGrid products={related} />
         </section>
       )}
+
+      <RecentlyViewed excludeId={product.id} className="mt-14" />
+
+      {/* Mobile: sticky add bar above the bottom navigation, shown once the main button is off-screen. */}
+      <div
+        aria-hidden={ctaVisible}
+        className={cn(
+          "fixed inset-x-0 z-30 border-t bg-background/95 px-4 py-2.5 backdrop-blur transition-all duration-200 md:hidden",
+          ctaVisible ? "pointer-events-none translate-y-4 opacity-0" : "translate-y-0 opacity-100",
+        )}
+        style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}
+      >
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold">{product.name}</p>
+            <p className="truncate text-xs text-muted-foreground">
+              {price != null ? formatKz(price) : "Preço confirmado pela farmácia"}
+              {addable && qty > 1 ? ` · ${qty} unidades` : ""}
+            </p>
+          </div>
+          <div className="shrink-0 [&>*]:h-11" {...(ctaVisible ? { inert: true } : {})}>
+            <AddToCartButton product={product} qty={qty} />
+          </div>
+        </div>
+      </div>
+      <div className="h-16 md:hidden" aria-hidden />
     </div>
   );
 }
