@@ -16,6 +16,8 @@ import { StoreInfo } from "@/components/store/StoreInfo";
 import { SectionHeading } from "@/components/store/PageIntro";
 import { LastOrderCard } from "@/components/store/LastOrderCard";
 import { EmptyState } from "@/components/store/EmptyState";
+import { RecentlyViewed } from "@/components/store/RecentlyViewed";
+import { InstallAppCard } from "@/components/store/InstallAppCard";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,6 +33,8 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "Escolha os produtos, envie o pedido pelo WhatsApp e a equipa Joyfarma confirma consigo.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -135,9 +139,13 @@ function Index() {
         )}
       </section>
 
+      <RecentlyViewed className="container-page mt-12 md:mt-20" />
+
       <section className="container-page mt-10 md:mt-14">
         <QuickRequest className="bg-secondary" />
       </section>
+
+      <InstallAppCard className="mt-10 md:hidden" />
 
       <section className="container-page mt-12 md:mt-20">
         <SectionHeading

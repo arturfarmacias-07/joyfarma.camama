@@ -37,3 +37,5 @@ use the editor.
 - Cart mutations are pure functions in `src/lib/order.ts` (add/merge, set qty, remove, sanitize stored data); the WhatsApp link is rebuilt from the current cart inside the click handler so the message never lags the UI. Covered by `src/test/cart-whatsapp.test.ts` (scenarios A–H).
 - Search is a local fuzzy matcher (`src/lib/search.ts`) over name, brand, category, SKU and keywords; keep it dependency-free.
 - Business rules (WhatsApp message, subtotal, prescription gating, CSV validation, search tolerance) are covered by `src/test/store-rules.test.ts`; update tests when rules change.
+- Favourites and recently viewed are per-browser localStorage id lists (`src/lib/personal.tsx`, pure helpers in `src/lib/shortlist.ts`, tested in `src/test/personal-lists.test.ts`), resolved against the live catalogue so unpublished products disappear automatically.
+- Home-screen install is manifest-only (`public/manifest.webmanifest` + icons); no service worker, so previews never serve stale caches.

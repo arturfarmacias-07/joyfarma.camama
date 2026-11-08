@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { MessageCircle, Phone, ShoppingBag } from "lucide-react";
+import { Heart, MessageCircle, Phone, ShoppingBag } from "lucide-react";
+import { usePersonal } from "@/lib/personal";
 import { CATEGORIES } from "@/data/categories";
 import { STORE, whatsappLink } from "@/config/store";
 import { useCart } from "@/lib/cart";
@@ -22,6 +23,25 @@ function CartButton() {
           className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-action px-1 text-[0.6875rem] font-bold text-action-foreground animate-pop"
         >
           {count > 99 ? "99+" : count}
+        </span>
+      )}
+    </Link>
+  );
+}
+
+function ListButton() {
+  const { favorites, ready } = usePersonal();
+  const n = ready ? favorites.length : 0;
+  return (
+    <Link
+      to="/a-minha-lista"
+      className="relative grid h-11 w-11 place-items-center rounded-lg text-primary transition-colors hover:bg-accent"
+      aria-label={n > 0 ? `A minha lista, ${n} ${n === 1 ? "produto" : "produtos"}` : "A minha lista"}
+    >
+      <Heart className={cn("h-6 w-6", n > 0 && "fill-current")} aria-hidden />
+      {n > 0 && (
+        <span className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-primary-deep px-1 text-[0.6875rem] font-bold text-primary-foreground">
+          {n > 99 ? "99+" : n}
         </span>
       )}
     </Link>
@@ -69,6 +89,7 @@ export function SiteHeader() {
               <MessageCircle className="h-5 w-5" aria-hidden />
               <span className="hidden sm:inline">WhatsApp</span>
             </a>
+            <ListButton />
             <CartButton />
           </div>
         </div>
