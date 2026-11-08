@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  */
 export function ShareProductButton({ product, className }: { product: Product; className?: string }) {
   const onClick = async () => {
-    const url = window.location.href.split("#")[0];
+    const url = `${window.location.origin}${window.location.pathname}`;
     const text = `Vi este produto na Joyfarma: ${product.name}${product.brand ? ` (${product.brand})` : ""}`;
     if (typeof navigator.share === "function") {
       try {
