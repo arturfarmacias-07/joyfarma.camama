@@ -7,6 +7,7 @@ import { AVAILABILITY_LABEL, canAddToCart, formatKz, visibleAvailability, visibl
 import { productQuestionLink } from "@/lib/order";
 import { useCart } from "@/lib/cart";
 import { cn } from "@/lib/utils";
+import { FavoriteButton } from "./FavoriteButton";
 
 export function ProductImage({ product, className }: { product: Product; className?: string }) {
   return (
@@ -105,9 +106,12 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-soft">
-      <Link to="/produto/$slug" params={{ slug: product.slug }} className="block" tabIndex={-1} aria-hidden>
-        <ProductImage product={product} className="aspect-square" />
-      </Link>
+      <div className="relative">
+        <Link to="/produto/$slug" params={{ slug: product.slug }} className="block" tabIndex={-1} aria-hidden>
+          <ProductImage product={product} className="aspect-square" />
+        </Link>
+        <FavoriteButton product={product} className="absolute right-2 top-2" />
+      </div>
       <div className="flex flex-1 flex-col gap-2 p-3 md:p-4">
         <div className="min-h-[1.125rem] text-[0.6875rem] font-semibold uppercase tracking-wider text-primary">
           {product.brand ?? category?.short}

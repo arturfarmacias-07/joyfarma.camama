@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AMinhaListaRouteImport } from './routes/a-minha-lista'
 import { Route as CarrinhoRouteImport } from './routes/carrinho'
 import { Route as CategoriasRouteImport } from './routes/categorias'
 import { Route as ComoEncomendarRouteImport } from './routes/como-encomendar'
@@ -24,6 +25,11 @@ import { Route as ProdutoSlugRouteImport } from './routes/produto.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AMinhaListaRoute = AMinhaListaRouteImport.update({
+  id: '/a-minha-lista',
+  path: '/a-minha-lista',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CarrinhoRoute = CarrinhoRouteImport.update({
@@ -79,6 +85,7 @@ const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-minha-lista': typeof AMinhaListaRoute
   '/carrinho': typeof CarrinhoRoute
   '/categorias': typeof CategoriasRoute
   '/como-encomendar': typeof ComoEncomendarRoute
@@ -92,6 +99,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-minha-lista': typeof AMinhaListaRoute
   '/carrinho': typeof CarrinhoRoute
   '/categorias': typeof CategoriasRoute
   '/como-encomendar': typeof ComoEncomendarRoute
@@ -106,6 +114,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a-minha-lista': typeof AMinhaListaRoute
   '/carrinho': typeof CarrinhoRoute
   '/categorias': typeof CategoriasRoute
   '/como-encomendar': typeof ComoEncomendarRoute
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/a-minha-lista'
     | '/carrinho'
     | '/categorias'
     | '/como-encomendar'
@@ -134,6 +144,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/a-minha-lista'
     | '/carrinho'
     | '/categorias'
     | '/como-encomendar'
@@ -147,6 +158,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/a-minha-lista'
     | '/carrinho'
     | '/categorias'
     | '/como-encomendar'
@@ -161,6 +173,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AMinhaListaRoute: typeof AMinhaListaRoute
   CarrinhoRoute: typeof CarrinhoRoute
   CategoriasRoute: typeof CategoriasRoute
   ComoEncomendarRoute: typeof ComoEncomendarRoute
@@ -180,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/a-minha-lista': {
+      id: '/a-minha-lista'
+      path: '/a-minha-lista'
+      fullPath: '/a-minha-lista'
+      preLoaderRoute: typeof AMinhaListaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/carrinho': {
@@ -257,6 +277,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AMinhaListaRoute: AMinhaListaRoute,
   CarrinhoRoute: CarrinhoRoute,
   CategoriasRoute: CategoriasRoute,
   ComoEncomendarRoute: ComoEncomendarRoute,
