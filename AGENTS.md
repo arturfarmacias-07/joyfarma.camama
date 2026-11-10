@@ -32,7 +32,8 @@ use the editor.
 ## Project rules
 
 - Store-wide switches (WhatsApp number, prices/availability visibility, prescription mode, delivery/pickup/payment) live in `src/config/store.ts`; pages read them so owner decisions never require page rebuilds.
-- Catalogue = seed entries in `src/data/catalog.ts` + `src/data/catalogo-importado.json` (output of the `/importar-catalogo` CSV validator); imported ids override seeds. No backend yet — keep catalogue data static until Cloud is requested.
+- Catalogue = `src/data/catalogo-importado.json` only (output of the `/importar-catalogo` CSV validator); no hard-coded seed products. Product photos are CDN asset pointers. No backend yet — keep catalogue data static until Cloud is requested.
+- Product cards show only image, name and a button labelled exactly "Adicionar ao carrinho" (owner spec); price/brand/badges live on the product page and cart only.
 - Cart and "last order" persist in localStorage (`src/lib/cart.tsx`), read only after hydration to avoid SSR mismatches; cart is per-browser only (never server/shared) so visitors can't see each other's orders, and tabs sync via the `storage` event.
 - Cart mutations are pure functions in `src/lib/order.ts` (add/merge, set qty, remove, sanitize stored data); the WhatsApp link is rebuilt from the current cart inside the click handler so the message never lags the UI. Covered by `src/test/cart-whatsapp.test.ts` (scenarios A–H).
 - Search is a local fuzzy matcher (`src/lib/search.ts`) over name, brand, category, SKU and keywords; keep it dependency-free.

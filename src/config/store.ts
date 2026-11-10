@@ -37,10 +37,10 @@ export const STORE = {
   /** Rating shown on the official institutional site. */
   googleRating: { value: "4,3", count: 4 },
 
-  /** Show prices only for products that have a confirmed price. */
-  showPrices: true,
-  /** Show availability only for products that carry real, updated stock info. */
-  showAvailability: true,
+  /** Owner decision: no prices on the site — the price is confirmed on WhatsApp. */
+  showPrices: false,
+  /** No live stock source: availability is confirmed on WhatsApp. */
+  showAvailability: false,
   /** How products flagged as prescription-only behave. */
   prescriptionMode: "consult-only" as PrescriptionMode,
 

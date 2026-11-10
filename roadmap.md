@@ -7,8 +7,11 @@
 - [x] Clientes recorrentes: "A minha lista" (favoritos + adicionar tudo), "Vistos recentemente", partilhar produto, barra fixa "Adicionar" no telemóvel, ícone no ecrã inicial
 
 ## Em curso
-- [ ] Catálogo dos 225 produtos das capturas do sistema (ZIP): nomes normalizados, categorias e subcategorias, imagens recortadas, relatório de auditoria
-- [ ] Sem preços no site: só imagem e nome; preço confirmado no WhatsApp (pedido do cliente)
+- [x] ~~Catálogo dos 225 produtos das capturas~~ — cancelado pelo cliente (imagens pouco nítidas); retirar da loja
+- [ ] Catálogo novo: só os produtos das duas imagens de fundo preto — BLOQUEADO: fotos não correspondem aos nomes; aguardar escolha do cliente / fotos originais
+- [x] Cartão do produto: só imagem, nome e botão azul "Adicionar ao carrinho"
+- [ ] Organizar por categoria; imagens de frente, nítidas, a ocupar todo o espaço — depende do catálogo novo
+- [x] Sem preços no site: só imagem e nome; preço confirmado no WhatsApp (pedido do cliente)
 
 ## A aguardar o proprietário
 - Catálogo completo, preços, stock
