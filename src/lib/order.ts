@@ -132,26 +132,27 @@ export interface OrderContact {
 }
 
 /** Structured WhatsApp message. Prices appear only when configured and confirmed. */
+/** "1 unidade" / "2 unidades" de <nome do produto>. */
+export function orderItemPhrase(qty: number, name: string, prescription = false): string {
+  const unit = qty === 1 ? "unidade" : "unidades";
+  const rx = prescription ? " (sujeito a receita médica)" : "";
+  return `${qty} ${unit} de ${name}${rx}`;
+}
+
+/**
+ * Owner format: "Olá Joyfarma, quero X unidades de <produto>".
+ * One product → one sentence; several → one line per product.
+ */
 export function buildOrderMessage(lines: ResolvedLine[], contact: OrderContact = {}): string {
-  const out: string[] = [`Olá, ${STORE.name}! Gostaria de preparar este pedido:`, ""];
-  lines.forEach((l, i) => {
-    const title = l.brand ? `${l.name} — ${l.brand}` : l.name;
-    const tag = l.kind === "request" ? " (pedido pelo nome)" : "";
-    out.push(`${i + 1}. ${title}${tag}`);
-    out.push(`   Quantidade: ${l.qty}`);
-    if (l.unitPrice != null) out.push(`   Preço indicado: ${formatKz(l.unitPrice)} / un.`);
-    if (l.product?.prescription) out.push(`   Sujeito a receita médica`);
-  });
-  const sub = subtotal(lines);
-  if (sub != null) {
-    out.push("", `Subtotal indicado no site: ${formatKz(sub)}`);
-  }
+  const greeting = `Olá ${STORE.name}, quero`;
+  const items = lines.map((l) => orderItemPhrase(l.qty, l.name, !!l.product?.prescription));
+  const out: string[] =
+    items.length === 1 ? [`${greeting} ${items[0]}.`] : [`${greeting}:`, ...items.map((t) => `- ${t}`)];
   const name = contact.name?.trim();
   const notes = contact.notes?.trim();
   if (name || notes) out.push("");
   if (name) out.push(`Nome: ${name}`);
   if (notes) out.push(`Observações: ${notes}`);
-  out.push("", "Aguardo a confirmação da disponibilidade, do preço final e das condições. Obrigado!");
   return out.join("\n");
 }
 

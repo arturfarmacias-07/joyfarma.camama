@@ -18,3 +18,5 @@
 - Entregas, levantamento, pagamentos
 - Regras para medicamentos com receita
 - Textos legais
+- [ ] Mensagem WhatsApp: "Olá Joyfarma, quero X unidades de <produto>" (pedido do cliente)
+- [ ] Catálogo = só os 22 produtos das 3 fotos enviadas (suplementos, medicamentos de estômago/dor, Instituto Español/Dove)
