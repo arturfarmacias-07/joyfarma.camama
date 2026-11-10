@@ -8,6 +8,7 @@
 
 ## Em curso
 - [ ] Catálogo dos 225 produtos das capturas do sistema (ZIP): nomes normalizados, categorias e subcategorias, imagens recortadas, relatório de auditoria
+- [ ] Organizar todos os produtos por categoria e subcategoria; imagens de frente, nítidas, a ocupar todo o espaço da área de imagem
 - [ ] Sem preços no site: só imagem e nome; preço confirmado no WhatsApp (pedido do cliente)
 
 ## A aguardar o proprietário
