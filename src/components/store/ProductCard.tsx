@@ -2,14 +2,20 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Check, FileText, ImageOff, MessageCircle, Plus } from "lucide-react";
 import { toast } from "sonner";
 import type { Product } from "@/lib/catalog-types";
-import { getCategory } from "@/data/categories";
-import { AVAILABILITY_LABEL, canAddToCart, formatKz, visibleAvailability, visiblePrice } from "@/lib/format";
+import { canAddToCart } from "@/lib/format";
 import { productQuestionLink } from "@/lib/order";
 import { useCart } from "@/lib/cart";
 import { cn } from "@/lib/utils";
-import { FavoriteButton } from "./FavoriteButton";
 
-export function ProductImage({ product, className }: { product: Product; className?: string }) {
+export function ProductImage({
+  product,
+  className,
+  fit = "cover",
+}: {
+  product: Product;
+  className?: string;
+  fit?: "cover" | "contain";
+}) {
   return (
     <div className={cn("relative overflow-hidden bg-muted", className)}>
       {product.image ? (
@@ -18,7 +24,7 @@ export function ProductImage({ product, className }: { product: Product; classNa
           alt={product.name}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className={cn("h-full w-full", fit === "contain" ? "object-contain p-2" : "object-cover")}
         />
       ) : (
         <div className="grid h-full w-full place-items-center text-muted-foreground">
@@ -99,52 +105,59 @@ export function AddToCartButton({
   );
 }
 
+/**
+ * Catalogue card: exactly the product image, its name and one blue
+ * "Adicionar ao carrinho" button — nothing else (owner specification).
+ */
 export function ProductCard({ product }: { product: Product }) {
-  const price = visiblePrice(product);
-  const availability = visibleAvailability(product);
-  const category = getCategory(product.category);
-
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-soft">
-      <div className="relative">
-        <Link to="/produto/$slug" params={{ slug: product.slug }} className="block" tabIndex={-1} aria-hidden>
-          <ProductImage product={product} className="aspect-square" />
-        </Link>
-        <FavoriteButton product={product} className="absolute right-2 top-2" />
-      </div>
-      <div className="flex flex-1 flex-col gap-2 p-3 md:p-4">
-        <div className="min-h-[1.125rem] text-[0.6875rem] font-semibold uppercase tracking-wider text-primary">
-          {product.brand ?? category?.short}
-        </div>
-        <h3 className="font-sans text-[0.9375rem] font-semibold leading-snug">
-          <Link to="/produto/$slug" params={{ slug: product.slug }} className="line-clamp-2 hover:text-primary">
+    <article className="flex w-full flex-col overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-soft">
+      <Link to="/produto/$slug" params={{ slug: product.slug }} className="block bg-background" tabIndex={-1} aria-hidden>
+        <ProductImage product={product} className="aspect-square bg-background" fit="contain" />
+      </Link>
+      <div className="flex flex-1 flex-col gap-3 p-3 md:p-4">
+        <h3 className="font-sans text-[0.9375rem] font-semibold leading-snug text-foreground md:text-base">
+          <Link to="/produto/$slug" params={{ slug: product.slug }} className="hover:text-primary">
             {product.name}
           </Link>
         </h3>
-        {product.brand && <p className="text-xs text-muted-foreground">{category?.name}</p>}
-        <div className="flex flex-wrap gap-1.5">
-          {product.prescription && <PrescriptionBadge />}
-          {availability && (
-            <span
-              className={cn(
-                "rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold",
-                availability === "disponivel" ? "bg-action-soft text-action" : "bg-muted text-muted-foreground",
-              )}
-            >
-              {AVAILABILITY_LABEL[availability]}
-            </span>
-          )}
+        <div className="mt-auto">
+          <CardAddButton product={product} />
         </div>
-        <div className="mt-auto pt-1">
-          {price != null ? (
-            <p className="font-display text-lg font-bold text-foreground">{formatKz(price)}</p>
-          ) : (
-            <p className="text-xs text-muted-foreground">Preço confirmado pela farmácia</p>
-          )}
-        </div>
-        <AddToCartButton product={product} full />
       </div>
     </article>
+  );
+}
+
+/** The card button always reads "Adicionar ao carrinho" and adds this exact product. */
+function CardAddButton({ product }: { product: Product }) {
+  const { addProduct } = useCart();
+  const navigate = useNavigate();
+  if (!canAddToCart(product)) {
+    // Prescription rule still applies: the product page explains it and offers WhatsApp.
+    return (
+      <Link
+        to="/produto/$slug"
+        params={{ slug: product.slug }}
+        className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-deep"
+      >
+        Adicionar ao carrinho
+      </Link>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        addProduct(product.id, 1);
+        toast.success(`${product.name} adicionado ao carrinho`, {
+          action: { label: "Ver carrinho", onClick: () => navigate({ to: "/carrinho" }) },
+        });
+      }}
+      className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-deep"
+    >
+      Adicionar ao carrinho
+    </button>
   );
 }
 
