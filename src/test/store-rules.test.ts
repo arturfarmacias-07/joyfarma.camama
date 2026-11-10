@@ -45,8 +45,11 @@ describe("WhatsApp order", () => {
 
 describe("Subtotal", () => {
   const find = (id: string) => catalog.find((p) => p.id === id);
-  it("is shown only when every item has a confirmed price", () => {
-    expect(subtotal(resolveLines([{ kind: "product", id: "c", qty: 2 }], find))).toBe(9000);
+  it("never shows prices: the owner turned prices off, even for a product with a stored price", () => {
+    expect(STORE.showPrices).toBe(false);
+    expect(subtotal(resolveLines([{ kind: "product", id: "c", qty: 2 }], find))).toBeNull();
+    const msg = buildOrderMessage(resolveLines([{ kind: "product", id: "c", qty: 2 }], find));
+    expect(msg).not.toMatch(/Kz/);
     expect(
       subtotal(
         resolveLines(
