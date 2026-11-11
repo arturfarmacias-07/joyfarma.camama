@@ -1,1 +1,375 @@
-[]
+[
+  {
+    "id": "npl-creatine",
+    "slug": "npl-creatine",
+    "name": "NPL 100% Micronised Creatine Monohydrate Powder 150 g",
+    "category": "vitaminas-e-bem-estar",
+    "subcategory": "Suplementos desportivos",
+    "image": "/__l5e/assets-v1/4ee99ae7-0f2b-41ff-911a-aed93b4098ec/joyfarma-npl-creatine.webp",
+    "keywords": [
+      "creatina",
+      "creatine",
+      "monohidratada",
+      "ginasio",
+      "musculo"
+    ],
+    "published": true,
+    "brand": "NPL",
+    "featured": true
+  },
+  {
+    "id": "usn-amino-energy-x",
+    "slug": "usn-amino-energy-x",
+    "name": "USN Amino Energy X Zero Sugar – Raspberry Soda Rascals",
+    "category": "vitaminas-e-bem-estar",
+    "subcategory": "Suplementos desportivos",
+    "image": "/__l5e/assets-v1/0b46eb7e-c923-43c9-b00f-55d4d62a2a5a/joyfarma-usn-amino-energy-x.webp",
+    "keywords": [
+      "aminoacidos",
+      "amino",
+      "energia",
+      "framboesa"
+    ],
+    "published": true,
+    "brand": "USN"
+  },
+  {
+    "id": "usn-super-grow-beast",
+    "slug": "usn-super-grow-beast",
+    "name": "USN Super Grow Beast Extreme Mass Gainer Chocolate Cake Batter 1 kg",
+    "category": "vitaminas-e-bem-estar",
+    "subcategory": "Suplementos desportivos",
+    "image": "/__l5e/assets-v1/52e0b266-5a24-44d1-9fb2-1f3b62b0efa3/joyfarma-usn-super-grow-beast.webp",
+    "keywords": [
+      "mass gainer",
+      "ganho de massa",
+      "proteina",
+      "chocolate",
+      "whey"
+    ],
+    "published": true,
+    "brand": "USN",
+    "featured": true
+  },
+  {
+    "id": "usn-spike-energy",
+    "slug": "usn-spike-energy",
+    "name": "USN Spike Energy Original",
+    "category": "vitaminas-e-bem-estar",
+    "subcategory": "Suplementos desportivos",
+    "image": "/__l5e/assets-v1/2ab7c703-62ce-49ad-9af8-8299706e3a16/joyfarma-usn-spike-energy.webp",
+    "keywords": [
+      "energetico",
+      "bebida energetica",
+      "taurina",
+      "cafeina",
+      "lata"
+    ],
+    "published": true,
+    "brand": "USN"
+  },
+  {
+    "id": "biyoode-creatine",
+    "slug": "biyoode-creatine",
+    "name": "Biyoode Creatine Powder Berry Flavor 450 g",
+    "category": "vitaminas-e-bem-estar",
+    "subcategory": "Suplementos desportivos",
+    "image": "/__l5e/assets-v1/8849985d-8196-4712-8513-edeb3951d1ae/joyfarma-biyoode-creatine.webp",
+    "keywords": [
+      "creatina",
+      "creatine",
+      "frutos vermelhos",
+      "ginasio"
+    ],
+    "published": true,
+    "brand": "Biyoode"
+  },
+  {
+    "id": "proteina-natural",
+    "slug": "proteina-natural",
+    "name": "Proteína Natural Sabor Chocolate",
+    "category": "vitaminas-e-bem-estar",
+    "subcategory": "Suplementos desportivos",
+    "image": "/__l5e/assets-v1/39083c41-61b4-4a6f-8a3e-49a296292b0f/joyfarma-proteina-natural.webp",
+    "keywords": [
+      "proteina",
+      "whey",
+      "chocolate",
+      "ginasio"
+    ],
+    "published": true
+  },
+  {
+    "id": "rufenac-50",
+    "slug": "rufenac-50",
+    "name": "Rufenac 50 Diclofenac Comprimidos",
+    "category": "medicamentos",
+    "subcategory": "Dor e inflamação",
+    "image": "/__l5e/assets-v1/32d6e7ad-322f-4d88-b41e-9ddb0d90f5b1/joyfarma-rufenac-50.webp",
+    "keywords": [
+      "diclofenac",
+      "diclofenaco",
+      "dor",
+      "inflamacao",
+      "anti-inflamatorio"
+    ],
+    "published": true,
+    "brand": "Medaa"
+  },
+  {
+    "id": "cesaprin-100",
+    "slug": "cesaprin-100",
+    "name": "Cesaprin-100 Ácido Acetilsalicílico 100 mg, 10 x 10 comprimidos",
+    "category": "medicamentos",
+    "subcategory": "Dor e febre",
+    "image": "/__l5e/assets-v1/fe1c3571-cbf5-483f-9904-d707e5cf6258/joyfarma-cesaprin-100.webp",
+    "keywords": [
+      "aspirina",
+      "acido acetilsalicilico",
+      "febre",
+      "dor",
+      "constipacao"
+    ],
+    "published": true,
+    "brand": "New Cesamex",
+    "featured": true
+  },
+  {
+    "id": "gaviscon-sachets",
+    "slug": "gaviscon-sachets",
+    "name": "Gaviscon Suspensão Oral Menta sem Açúcar, 24 saquetas de 10 ml",
+    "category": "medicamentos",
+    "subcategory": "Estômago e digestão",
+    "image": "/__l5e/assets-v1/5aec51c3-327b-4a1e-a310-fee0c7629a77/joyfarma-gaviscon-sachets.webp",
+    "keywords": [
+      "azia",
+      "refluxo",
+      "estomago",
+      "acidez",
+      "saquetas"
+    ],
+    "published": true,
+    "brand": "Gaviscon"
+  },
+  {
+    "id": "gaviscon-duefet",
+    "slug": "gaviscon-duefet",
+    "name": "Gaviscon Duefet Suspensão Oral, 24 saquetas de 10 ml",
+    "category": "medicamentos",
+    "subcategory": "Estômago e digestão",
+    "image": "/__l5e/assets-v1/f66d638f-ad22-4485-a6e2-b198bd930c00/joyfarma-gaviscon-duefet.webp",
+    "keywords": [
+      "azia",
+      "indigestao",
+      "refluxo",
+      "estomago",
+      "acidez"
+    ],
+    "published": true,
+    "brand": "Gaviscon",
+    "featured": true
+  },
+  {
+    "id": "eno-limao",
+    "slug": "eno-limao",
+    "name": "ENO Sal de Fruta Limão, 10 saquetas",
+    "category": "medicamentos",
+    "subcategory": "Estômago e digestão",
+    "image": "/__l5e/assets-v1/d50dbd7e-1848-4c24-99d5-c3b2d6f5af82/joyfarma-eno-limao.webp",
+    "keywords": [
+      "sal de fruta",
+      "azia",
+      "efervescente",
+      "estomago",
+      "limao"
+    ],
+    "published": true,
+    "brand": "ENO",
+    "featured": true
+  },
+  {
+    "id": "tamariflux",
+    "slug": "tamariflux",
+    "name": "Tamariflux Tripla Ação, 24 comprimidos mastigáveis",
+    "category": "medicamentos",
+    "subcategory": "Estômago e digestão",
+    "image": "/__l5e/assets-v1/fe6eb7bd-ad41-4801-a886-e5938a2d4e33/joyfarma-tamariflux.webp",
+    "keywords": [
+      "acidez",
+      "refluxo",
+      "mucosa",
+      "estomago",
+      "mastigaveis"
+    ],
+    "published": true,
+    "brand": "Vidafarmco"
+  },
+  {
+    "id": "prinacid",
+    "slug": "prinacid",
+    "name": "Prinacid Suspensão Sabor Menta, 20 saquetas de 10 ml",
+    "category": "medicamentos",
+    "subcategory": "Estômago e digestão",
+    "image": "/__l5e/assets-v1/e2f4bf03-100b-40fc-b548-fdfe3687954a/joyfarma-prinacid.webp",
+    "keywords": [
+      "antiacido",
+      "azia",
+      "indigestao",
+      "gases",
+      "estomago"
+    ],
+    "published": true,
+    "brand": "Prinacid"
+  },
+  {
+    "id": "ranicer-150",
+    "slug": "ranicer-150",
+    "name": "Ranicer 150 Ranitidina 150 mg, 6 x 10 comprimidos",
+    "category": "medicamentos",
+    "subcategory": "Estômago e digestão",
+    "image": "/__l5e/assets-v1/f21d509c-7fc1-4a28-8c35-9901320ace3a/joyfarma-ranicer-150.webp",
+    "keywords": [
+      "ranitidina",
+      "acidez",
+      "ulcera",
+      "estomago"
+    ],
+    "published": true,
+    "brand": "New Cesamex"
+  },
+  {
+    "id": "dove-invisible-crystal",
+    "slug": "dove-invisible-crystal",
+    "name": "Dove Invisible Crystal Roll-on 50 ml",
+    "category": "higiene-e-beleza",
+    "subcategory": "Desodorizantes",
+    "image": "/__l5e/assets-v1/131900b5-a832-4a73-9a98-5387eba726b8/joyfarma-dove-invisible-crystal.webp",
+    "keywords": [
+      "desodorizante",
+      "antitranspirante",
+      "roll on",
+      "axilas"
+    ],
+    "published": true,
+    "brand": "Dove",
+    "featured": true
+  },
+  {
+    "id": "ie-urea",
+    "slug": "ie-urea",
+    "name": "Instituto Español Urea Gel de Banho 1250 ml",
+    "category": "higiene-e-beleza",
+    "subcategory": "Banho e corpo",
+    "image": "/__l5e/assets-v1/5ee8b8f5-4e68-430b-9a15-527c5872a82c/joyfarma-ie-urea.webp",
+    "keywords": [
+      "ureia",
+      "gel de banho",
+      "pele seca",
+      "hidratacao",
+      "duche"
+    ],
+    "published": true,
+    "brand": "Instituto Español",
+    "featured": true
+  },
+  {
+    "id": "ie-rosa-mosqueta",
+    "slug": "ie-rosa-mosqueta",
+    "name": "Instituto Español Rosa Mosqueta Gel Creme de Banho 1250 ml",
+    "category": "higiene-e-beleza",
+    "subcategory": "Banho e corpo",
+    "image": "/__l5e/assets-v1/7ee75d75-f8bb-4339-b827-9c25f505797a/joyfarma-ie-rosa-mosqueta.webp",
+    "keywords": [
+      "rosa mosqueta",
+      "gel de banho",
+      "duche",
+      "hidratacao"
+    ],
+    "published": true,
+    "brand": "Instituto Español"
+  },
+  {
+    "id": "ie-sales-agua-termal",
+    "slug": "ie-sales-agua-termal",
+    "name": "Instituto Español Sales Revitalizantes de Água Termal Gel de Banho 1250 ml",
+    "category": "higiene-e-beleza",
+    "subcategory": "Banho e corpo",
+    "image": "/__l5e/assets-v1/5051b417-a547-425c-84c2-c2cc8111159d/joyfarma-ie-sales-agua-termal.webp",
+    "keywords": [
+      "agua termal",
+      "sais",
+      "gel de banho",
+      "duche"
+    ],
+    "published": true,
+    "brand": "Instituto Español"
+  },
+  {
+    "id": "ie-aloe-body-lotion",
+    "slug": "ie-aloe-body-lotion",
+    "name": "Instituto Español Aloe Vera Loção Corporal 500 ml",
+    "category": "higiene-e-beleza",
+    "subcategory": "Banho e corpo",
+    "image": "/__l5e/assets-v1/f51ffe33-7a35-4862-9736-e59330ef0ce9/joyfarma-ie-aloe-body-lotion.webp",
+    "keywords": [
+      "aloe vera",
+      "locao",
+      "body lotion",
+      "hidratante",
+      "corpo"
+    ],
+    "published": true,
+    "brand": "Instituto Español"
+  },
+  {
+    "id": "ie-aloe-aceite",
+    "slug": "ie-aloe-aceite",
+    "name": "Instituto Español Aloe Vera Óleo Corporal 400 ml",
+    "category": "higiene-e-beleza",
+    "subcategory": "Banho e corpo",
+    "image": "/__l5e/assets-v1/32968d93-1a2c-43fe-b508-c585a6d7f084/joyfarma-ie-aloe-aceite.webp",
+    "keywords": [
+      "aloe vera",
+      "oleo",
+      "body oil",
+      "corpo"
+    ],
+    "published": true,
+    "brand": "Instituto Español"
+  },
+  {
+    "id": "ie-avena",
+    "slug": "ie-avena",
+    "name": "Instituto Español Avena Creme Hidratante Mãos e Corpo 400 ml",
+    "category": "higiene-e-beleza",
+    "subcategory": "Banho e corpo",
+    "image": "/__l5e/assets-v1/4d873d05-d55f-4a01-b0b8-c478719720bf/joyfarma-ie-avena.webp",
+    "keywords": [
+      "aveia",
+      "avena",
+      "creme",
+      "hidratante",
+      "maos"
+    ],
+    "published": true,
+    "brand": "Instituto Español",
+    "featured": true
+  },
+  {
+    "id": "ie-crema-reparadora",
+    "slug": "ie-crema-reparadora",
+    "name": "Instituto Español Creme Reparador Zonas Muito Secas 150 ml",
+    "category": "higiene-e-beleza",
+    "subcategory": "Banho e corpo",
+    "image": "/__l5e/assets-v1/2e4a7073-ec8d-49a8-a109-996ce99027cc/joyfarma-ie-crema-reparadora.webp",
+    "keywords": [
+      "creme reparador",
+      "pele muito seca",
+      "cotovelos",
+      "joelhos",
+      "calcanhares"
+    ],
+    "published": true,
+    "brand": "Instituto Español"
+  }
+]
