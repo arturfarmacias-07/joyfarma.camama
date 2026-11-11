@@ -112,8 +112,8 @@ export function AddToCartButton({
 export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="flex w-full flex-col overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-soft">
-      <Link to="/produto/$slug" params={{ slug: product.slug }} className="block bg-background" tabIndex={-1} aria-hidden>
-        <ProductImage product={product} className="aspect-square bg-background" fit="contain" />
+      <Link to="/produto/$slug" params={{ slug: product.slug }} className="block" tabIndex={-1} aria-hidden>
+        <ProductImage product={product} className="aspect-square" />
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-3 md:p-4">
         <h3 className="font-sans text-[0.9375rem] font-semibold leading-snug text-foreground md:text-base">
