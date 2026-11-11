@@ -8,9 +8,10 @@
 
 ## Em curso
 - [x] ~~Catálogo dos 225 produtos das capturas~~ — cancelado pelo cliente (imagens pouco nítidas); retirar da loja
-- [ ] Catálogo novo: só os produtos das duas imagens de fundo preto — BLOQUEADO: à espera das fotos originais do cliente (as imagens de fundo preto têm fotos trocadas)
+- [x] ~~Catálogo das duas imagens escuras~~ — substituído pelas 3 fotos do cliente
 - [x] Cartão do produto: só imagem, nome e botão azul "Adicionar ao carrinho"
-- [ ] Organizar por categoria; imagens de frente, nítidas, a ocupar todo o espaço — depende do catálogo novo
+- [x] Organizar por categoria; imagens de frente, nítidas, a ocupar todo o espaço
+- [ ] Confirmar quais dos 8 medicamentos exigem receita — aguarda o proprietário
 - [x] Sem preços no site: só imagem e nome; preço confirmado no WhatsApp (pedido do cliente)
 
 ## A aguardar o proprietário
@@ -18,5 +19,5 @@
 - Entregas, levantamento, pagamentos
 - Regras para medicamentos com receita
 - Textos legais
-- [ ] Mensagem WhatsApp: "Olá Joyfarma, quero X unidades de <produto>" (pedido do cliente)
-- [ ] Catálogo = só os 22 produtos das 3 fotos enviadas (suplementos, medicamentos de estômago/dor, Instituto Español/Dove)
+- [x] Mensagem WhatsApp: "Olá Joyfarma, quero X unidades de <produto>" (pedido do cliente)
+- [x] Catálogo = só os 22 produtos das 3 fotos enviadas (suplementos, medicamentos de estômago/dor, Instituto Español/Dove)
