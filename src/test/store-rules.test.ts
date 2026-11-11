@@ -30,8 +30,7 @@ describe("WhatsApp order", () => {
   it("lists product names and quantities, and omits prices when none are confirmed", () => {
     const lines: CartLine[] = [{ kind: "product", id: "a", qty: 2 }];
     const msg = buildOrderMessage(resolveLines(lines, (id) => catalog.find((p) => p.id === id)));
-    expect(msg).toContain("1. Gama Effaclar — La Roche-Posay");
-    expect(msg).toContain("Quantidade: 2");
+    expect(msg).toBe("Olá Joyfarma, quero 2 unidades de Gama Effaclar.");
     expect(msg).not.toMatch(/Kz/);
     expect(msg).not.toMatch(/Subtotal/);
   });
@@ -39,7 +38,7 @@ describe("WhatsApp order", () => {
   it("includes customer-written requests marked as such", () => {
     const lines: CartLine[] = [{ kind: "request", id: "r1", label: "Paracetamol 500 mg", qty: 1 }];
     const msg = buildOrderMessage(resolveLines(lines, () => undefined));
-    expect(msg).toContain("Paracetamol 500 mg (pedido pelo nome)");
+    expect(msg).toContain("unidade de Paracetamol 500 mg");
   });
 });
 

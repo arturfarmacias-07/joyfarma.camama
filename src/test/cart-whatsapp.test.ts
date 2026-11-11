@@ -42,16 +42,15 @@ describe("Cart isolated per visitor (A, B, C)", () => {
 
   it("A: visitor A's message has only Paracetamol ×10 and Vitamina C ×5", () => {
     const msg = message(cartA);
-    expect(msg).toContain("1. Paracetamol 500 mg\n   Quantidade: 10");
-    expect(msg).toContain("2. Vitamina C 1000 mg\n   Quantidade: 5");
-    expect(msg).not.toMatch(/Ibuprofeno|Suplemento|^3\./m);
+    expect(msg).toBe("Olá Joyfarma, quero:\n- 10 unidades de Paracetamol 500 mg\n- 5 unidades de Vitamina C 1000 mg");
+    expect(msg).not.toMatch(/Ibuprofeno|Suplemento/);
   });
 
   it("B: visitor B's message has only Ibuprofeno ×3 and Suplemento ×8", () => {
     const msg = message(cartB);
-    expect(msg).toContain("1. Ibuprofeno 400 mg\n   Quantidade: 3");
-    expect(msg).toContain("2. Suplemento Ómega-3 & Magnésio\n   Quantidade: 8");
-    expect(msg).not.toMatch(/Paracetamol|Vitamina|^3\./m);
+    expect(msg).toContain("- 3 unidades de Ibuprofeno 400 mg");
+    expect(msg).toContain("- 8 unidades de Suplemento Ómega-3 & Magnésio");
+    expect(msg).not.toMatch(/Paracetamol|Vitamina/);
   });
 
   it("C: changing one visitor's cart never changes the other's", () => {
@@ -68,9 +67,9 @@ describe("Products and quantities", () => {
     for (let i = 1; i <= 10; i++) cart = addProductLine(cart, `p${i}`, i);
     const msg = message(cart);
     for (let i = 1; i <= 10; i++) {
-      expect(msg).toContain(`${i}. Produto de teste nº ${i}\n   Quantidade: ${i}`);
+      expect(msg).toContain(`- ${i} ${i === 1 ? "unidade" : "unidades"} de Produto de teste nº ${i}`);
     }
-    expect(msg).not.toMatch(/^11\./m);
+    expect(msg.split("\n").filter((l) => l.startsWith("- "))).toHaveLength(10);
   });
 
   it("adding the same product again updates its quantity instead of duplicating it", () => {
@@ -86,7 +85,7 @@ describe("Products and quantities", () => {
     cart = setLineQty(cart, "paracetamol", 7);
     cart = removeLine(cart, "vitamina-c");
     const msg = message(cart);
-    expect(msg).toContain("Paracetamol 500 mg\n   Quantidade: 7");
+    expect(msg).toBe("Olá Joyfarma, quero 7 unidades de Paracetamol 500 mg.");
     expect(msg).not.toContain("Vitamina C");
   });
 
@@ -105,7 +104,7 @@ describe("Products and quantities", () => {
     let cart = addRequestLine([], "  Xarope  para a tosse ", 2, id);
     cart = addRequestLine(cart, "xarope para a tosse", 1, id);
     expect(cart).toHaveLength(1);
-    expect(message(cart)).toContain("Xarope para a tosse (pedido pelo nome)\n   Quantidade: 3");
+    expect(message(cart)).toBe("Olá Joyfarma, quero 3 unidades de Xarope para a tosse.");
   });
 });
 
@@ -122,7 +121,7 @@ describe("Persistence and empty cart", () => {
 
   it("G: an empty cart produces no order lines", () => {
     expect(resolveLines([], find)).toEqual([]);
-    expect(message([])).not.toMatch(/Quantidade/);
+    expect(message([])).not.toMatch(/unidade/);
   });
 });
 
@@ -133,10 +132,19 @@ describe("H: WhatsApp link encoding", () => {
     expect(url.origin + url.pathname).toBe("https://wa.me/244939220382");
     expect(text).toBe(message(cart));
     expect(text).toContain("Suplemento Ómega-3 & Magnésio");
-    expect(text.split("\n").length).toBeGreaterThan(5);
+    expect(text.split("\n")).toHaveLength(3);
     // Raw link must not contain unencoded spaces, line breaks or "&" inside the text.
     const raw = orderWhatsappLink(resolveLines(cart, find));
     expect(raw).not.toMatch(/[\s]/);
     expect(raw.split("&")).toHaveLength(1);
+  });
+});
+
+describe("Owner message format", () => {
+  it("a single product reads 'Olá Joyfarma, quero 1 unidade de <produto>.'", () => {
+    expect(message(addProductLine([], "paracetamol", 1))).toBe("Olá Joyfarma, quero 1 unidade de Paracetamol 500 mg.");
+  });
+  it("uses 'unidades' for quantities above 1", () => {
+    expect(message(addProductLine([], "paracetamol", 2))).toBe("Olá Joyfarma, quero 2 unidades de Paracetamol 500 mg.");
   });
 });
