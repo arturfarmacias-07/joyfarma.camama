@@ -58,10 +58,10 @@ function Hero() {
             Aberta 24 horas · {STORE.address.line1}
           </p>
           <h1 className="mt-4 text-[1.875rem] font-bold leading-[1.12] md:text-5xl lg:text-[3.4rem]">
-            A sua farmácia no Camama, agora também online.
+            Encontre os seus produtos de saúde de forma simples e rápida.
           </h1>
           <p className="mt-3 max-w-xl text-[0.9375rem] text-hero-muted md:mt-4 md:text-lg">
-            Encontre o que precisa, junte ao carrinho e envie o pedido pelo WhatsApp. A nossa equipa confirma consigo.
+            Explore as categorias, encontre o produto que procura e envie o seu pedido pelo WhatsApp. A nossa equipa confirma consigo.
           </p>
           <div className="mt-6 max-w-xl">
             <SearchBox variant="hero" />
