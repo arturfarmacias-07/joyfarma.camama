@@ -131,9 +131,9 @@ function CartPage() {
           <ul className="space-y-3">
             {resolved.map((l) => (
               <li key={l.key} className="flex gap-3 rounded-2xl border bg-card p-3 md:gap-4 md:p-4">
-                <div className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-muted md:h-24 md:w-24">
+                <div className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-xl border border-border/70 bg-white md:h-24 md:w-24">
                   {l.product?.image ? (
-                    <img src={l.product.image} alt="" className="h-full w-full object-cover" loading="lazy" />
+                    <img src={l.product.image} alt="" className="h-full w-full bg-white object-contain p-2" loading="lazy" decoding="async" />
                   ) : l.kind === "request" ? (
                     <PenLine className="h-6 w-6 text-primary" aria-hidden />
                   ) : (
