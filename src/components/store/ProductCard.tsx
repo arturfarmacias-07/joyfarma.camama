@@ -10,21 +10,21 @@ import { cn } from "@/lib/utils";
 export function ProductImage({
   product,
   className,
-  fit = "cover",
+  fit = "contain",
 }: {
   product: Product;
   className?: string;
   fit?: "cover" | "contain";
 }) {
   return (
-    <div className={cn("relative overflow-hidden bg-muted", className)}>
+    <div className={cn("relative overflow-hidden bg-white", className)}>
       {product.image ? (
         <img
           src={product.image}
           alt={product.name}
           loading="lazy"
           decoding="async"
-          className={cn("h-full w-full", fit === "contain" ? "object-contain p-2" : "object-cover")}
+          className={cn("h-full w-full", fit === "contain" ? "object-contain bg-white p-4" : "object-cover")}
         />
       ) : (
         <div className="grid h-full w-full place-items-center text-muted-foreground">
@@ -111,11 +111,11 @@ export function AddToCartButton({
  */
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="flex w-full flex-col overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-soft">
+    <article className="flex w-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-soft">
       <Link to="/produto/$slug" params={{ slug: product.slug }} className="block" tabIndex={-1} aria-hidden>
         <ProductImage product={product} className="aspect-square" />
       </Link>
-      <div className="flex flex-1 flex-col gap-3 p-3 md:p-4">
+      <div className="flex flex-1 flex-col gap-3 bg-white p-3 md:p-4">
         <h3 className="font-sans text-[0.9375rem] font-semibold leading-snug text-foreground md:text-base">
           <Link to="/produto/$slug" params={{ slug: product.slug }} className="hover:text-primary">
             {product.name}
