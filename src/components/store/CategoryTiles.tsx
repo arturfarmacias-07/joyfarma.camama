@@ -7,10 +7,10 @@ import { CategoryIcon } from "./CategoryIcon";
 export function CategoryTiles() {
   return (
     <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-5">
-      {CATEGORIES.map((c, i) => {
+      {CATEGORIES.map((c) => {
         const count = productsByCategory(c.slug).length;
         return (
-          <li key={c.slug} className={i === CATEGORIES.length - 1 ? "col-span-2 md:col-span-1" : undefined}>
+          <li key={c.slug}>
             <Link
               to="/categoria/$slug"
               params={{ slug: c.slug }}
