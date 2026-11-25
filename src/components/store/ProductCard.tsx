@@ -10,21 +10,20 @@ import { cn } from "@/lib/utils";
 export function ProductImage({
   product,
   className,
-  fit = "contain",
 }: {
   product: Product;
   className?: string;
-  fit?: "cover" | "contain";
 }) {
   return (
-    <div className={cn("relative overflow-hidden bg-white", className)}>
+    <div className={cn("relative overflow-hidden bg-[#FFFFFF]", className)}>
       {product.image ? (
         <img
           src={product.image}
           alt={product.name}
           loading="lazy"
           decoding="async"
-          className={cn("h-full w-full", fit === "contain" ? "object-contain bg-white p-4" : "object-cover")}
+          style={{ backgroundColor: "#FFFFFF", objectFit: "contain" }}
+          className="h-full w-full bg-[#FFFFFF] object-contain p-4"
         />
       ) : (
         <div className="grid h-full w-full place-items-center text-muted-foreground">
